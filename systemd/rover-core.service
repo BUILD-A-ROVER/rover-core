@@ -1,0 +1,22 @@
+[Unit]
+Description=Rover Core HAL Daemon and Safety Watchdog
+After=network.target local-fs.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+WorkingDirectory=/home/pi/rover-core
+ExecStart=/usr/bin/python3 /home/pi/rover-core/core/ipc_server.py
+Restart=always
+RestartSec=3
+KillMode=mixed
+TimeoutStopSec=5
+Environment=PYTHONUNBUFFERED=1
+
+# Hardware Access Permissions
+SupplementaryGroups=gpio dialout video i2c
+
+[Install]
+WantedBy=multi-user.target

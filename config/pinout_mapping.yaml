@@ -1,0 +1,23 @@
+# Raspberry Pi 4B Pinout Mapping (BCM Numbers)
+# Differential / 6WD Motor Driver + System Status LEDs
+
+motor_pins:
+  left_channel:
+    pwm_pin: 12     # BCM 12 (Hardware PWM0)
+    dir1_pin: 5     # BCM 5 (Forward control)
+    dir2_pin: 6     # BCM 6 (Reverse control)
+  right_channel:
+    pwm_pin: 13     # BCM 13 (Hardware PWM1)
+    dir1_pin: 22    # BCM 22 (Forward control)
+    dir2_pin: 23    # BCM 23 (Reverse control)
+
+system_pins:
+  status_led: 24    # BCM 24 (Status / Watchdog LED indicator)
+  fault_led: 25     # BCM 25 (Hardware Fault LED indicator)
+
+sensors:
+  lidar_serial_port: "/dev/ttyUSB0"
+  lidar_baudrate: 115200
+  camera_device: "/dev/video0"
+  i2c_bus: 1
+  battery_adc_address: 0x48  # ADS1115 / PCF8591 I2C address for 3S battery telemetry

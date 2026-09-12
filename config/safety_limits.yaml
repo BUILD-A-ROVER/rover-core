@@ -1,0 +1,27 @@
+# Rover Core Safety Limits and Operational Parameters
+
+kinematics:
+  max_linear_velocity: 0.6    # meters per second (m/s)
+  max_angular_velocity: 1.2   # radians per second (rad/s)
+  wheel_base: 0.24            # track width in meters
+  wheel_radius: 0.042         # wheel radius in meters
+  min_linear_velocity: -0.6   # max reverse speed (m/s)
+  min_angular_velocity: -1.2  # max reverse angular speed (rad/s)
+
+motors:
+  pwm_frequency_hz: 1000      # PWM signal frequency in Hz
+  min_duty_threshold: 0.1     # minimum duty cycle threshold to overcome static friction (10%)
+  max_duty_cycle: 1.0         # absolute maximum allowed duty cycle (100%)
+
+watchdog:
+  watchdog_timeout_ms: 300    # max allowed delay between heartbeats before trigger (300 ms)
+
+power:
+  min_voltage: 10.2           # minimum safe voltage for 3S LiPo battery (V)
+  nominal_voltage: 11.1       # nominal voltage for 3S LiPo (V)
+  max_voltage: 12.6          # fully charged voltage for 3S LiPo (V)
+
+ipc:
+  host: "0.0.0.0"
+  port: 5555
+  socket_path: "/tmp/rover_ipc.sock"
